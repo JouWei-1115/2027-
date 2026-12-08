@@ -65,7 +65,7 @@ th.num{text-align:right}
 .ok{background:var(--tealbg);color:var(--teal)}
 .warn{background:var(--goldbg);color:var(--gold)}
 .no{background:var(--redbg);color:var(--red)}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;flex:1}
+.cards{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:14px;flex:1}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
 .card h3{margin:0;font-size:18px;line-height:1.3}
 .card dl{display:grid;grid-template-columns:5.3em minmax(0,1fr);gap:3px 10px;margin:0;font-size:14px}
@@ -105,19 +105,19 @@ th.num{text-align:right}
  <section class="slide dark" data-t="封面">
   <div class="kick">2027 京都 × 神戶學術交流・住宿</div>
   <h1>三晚住宿推薦<br>VISCHIO → 東急 REI → il cuore</h1>
-  <p class="lead">每晚都以「三組人住同一間飯店」比較：三位女生（優先三張單人床）、昱維老師＋蓋博（兩張床）、主任＋師丈（大床或雙床皆可）。</p>
-  <div class="facts"><span>查詢日 2026/12/08・官網實際日期報價</span><span>預訂截止 <b>12/11</b></span><span>1 JPY ≈ 0.21 TWD</span><span>每人費用含住宿稅、不含早餐</span></div>
+  <p class="lead">每晚都以「三組人住同一間飯店」比較：三位女生（優先三張單人床）、昱維老師＋育汶（兩張床）、主任＋師丈（大床或雙床皆可）。</p>
+  <div class="facts"><span>查詢日 2026/12/07–08・官網實際日期報價</span><span>預訂截止 <b>12/11</b></span><span>1 JPY ≈ 0.21 TWD</span><span>每人費用含住宿稅；除東橫 INN 外不含早餐</span></div>
   <div class="route" id="route"></div>
  </section>
  <section class="slide" data-t="推薦組合">
   <div class="kick">四種組合・全程 4 晚每人費用</div>
-  <h2>推薦 A：女生每人約 NT$5,175，老師／蓋博約 NT$5,686</h2>
-  <p class="lead">綠色＝女生每人，金色＝老師／蓋博每人；只算住宿＋住宿稅。</p>
+  <h2 id="planHead">推薦組合</h2>
+  <p class="lead">綠色＝女生每人，金色＝老師／育汶每人；只算住宿＋住宿稅。最後以投票結果為準。</p>
   <div class="plans" id="plans"></div>
   <div class="alerts">
    <div class="alert"><b>東急 REI 三人房只剩 1 間</b>要選它就要盡快訂。</div>
-   <div class="alert"><b>Via Inn（原案）三人房已售完</b>女生只能拆成雙床＋單人。</div>
-   <div class="alert"><b>京阪京都站南 1/13 12:00–13:00 停電</b>退房日，電梯會停。</div>
+   <div class="alert"><b>投票：每城市排前三名</b>第 1 名 3 分、第 2 名 2 分、第 3 名 1 分，最高分的訂。</div>
+   <div class="alert"><b>京阪京都站南 1/13 12:00–13:00 停電</b>退房日，影響不大。</div>
   </div>
  </section>
  <div id="citySlides" style="display:contents"></div>
@@ -126,13 +126,14 @@ th.num{text-align:right}
   <h2>住宿稅與官網未寫明的事項</h2>
   <div class="two">
    <div class="note"><h3>住宿稅（每人每晚，多數入住時現場收）</h3><ul>
-    <li><b>京都</b>：每人每晚房價未滿 ¥6,000 收 ¥200；¥6,000–19,999 收 ¥400</li>
+    <li><b>京都</b>：每人每晚房價未滿 ¥6,000 收 ¥200；¥6,000–19,999 收 ¥400；¥20,000–49,999 收 ¥1,000</li>
     <li><b>神戶</b>：無住宿稅</li>
-    <li><b>大阪</b>：未滿 ¥5,000 免稅；¥5,000–14,999 收 ¥200；¥15,000–19,999 收 ¥400</li>
+    <li><b>大阪</b>：未滿 ¥5,000 免稅；¥5,000–14,999 收 ¥200；¥15,000–19,999 收 ¥400；¥20,000 以上收 ¥500</li>
     <li>來源：<a href="https://www.city.kyoto.lg.jp/gyozai/page/0000236942.html">京都市</a>・<a href="https://www.pref.osaka.lg.jp/o070070/toshimiryoku/syukuhakuzei/index.html">大阪府</a></li></ul></div>
    <div class="note"><h3>供老師參考</h3><ul>
     <li><b>女性樓層</b>：VISCHIO 有女性專用區；R&amp;B 有女性方案；東急 REI 有女性專用雙床。其他間官網未寫。</li>
-    <li><b>投幣洗衣</b>：Via Inn Prime、三交 Inn 雅確定有；il cuore 只有付費洗衣；其他間官網未寫。</li>
+    <li><b>洗衣</b>：il cuore 只有付費洗衣；其他間官網未寫。</li>
+    <li><b>早餐</b>：只有東橫 INN 含早餐；日和可自購餐券；其他都不含餐。</li>
     <li><b>神戶 1/14 寄放行李</b>：官網都沒寫，日本商務飯店一般可當天寄放。</li>
     <li><b>步行路線</b>：Google Maps 步行導航（日和另參考官網）；沒提到樓梯或天橋的就是平面道路。</li>
     <li><b>價格</b>會隨房況變動。tripla 系統的飯店官網直接顯示新台幣，其他顯示日圓。</li></ul></div>
@@ -147,45 +148,41 @@ const nt=v=>v==null?'—':'NT$'+v.toLocaleString('en-US');
 const T=(host,code,ci,co,n)=>`https://${host}/booking/result?code=${code}&checkin=${ci.replace(/\//g,'%2F')}&checkout=${co.replace(/\//g,'%2F')}&rooms=%5B%7B%22adults%22%3A${n}%7D%5D`;
 const R=(g,slug,ci,co,n)=>`https://${g}.reservation.jp/ja/hotels/${slug}/rooms?checkin_date=${ci}&checkout_date=${co}&adults=${n}&child1=0&child2=0&child3=0&child4=0&child5=0&rooms=1&dayuseFlg=0&sort=2&dateUndecidedFlg=0`;
 const KY=['2027/01/11','2027/01/13'],KB=['2027/01/13','2027/01/14'],OS=['2027/01/14','2027/01/15'];
+const M=s=>'https://maps.app.goo.gl/'+s, Q=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s);
 const C=[
-{id:'kyoto',name:'京都',date:'1/11–1/13・2 晚',from:'八條口',title:'京都首選 VISCHIO：真正三張單人床、離八條口 2 分',lead:'房價為 2 晚總價。所有飯店都在八条通南側，出八條口過一次紅綠燈斑馬線，路面平坦。',list:[
-{n:'HOTEL VISCHIO KYOTO by GRANVIA',tag:['ok','首選'],walk:'120 m・2 分・平坦',g:'三人房 26.2㎡・單人床×3・¥37,800',t:'Moderate 雙床 21.5㎡・¥28,800',b:'Moderate 大床 21.5㎡・¥28,800',cx:'依方案',gp:2730,tp:3192,pro:['真正三張單人床、26㎡','離八條口 2 分','有女性專用區'],con:['會員價要另外註冊','比京阪京都站南貴'],home:'https://www.hotelvischio-kyoto.jp/',room:'https://www.hotelvischio-kyoto.jp/rooms/',book:R('go-jrhotel-m','vischio-kyoto','20270111','20270113',3)},
-{n:'R&B 京都站八條口',tag:['ok','次選'],walk:'170 m・2 分・平坦',g:'連通房 22.5＋11㎡・120cm×3・2 套衛浴・¥48,600',t:'雙床 22.5㎡・¥31,600',b:'雙床 22.5㎡・¥31,600',cx:'依方案',gp:3570,tp:3486,pro:['兩套衛浴、床最寬 120cm','2025/4 翻新','有學生方案（¥48,200）'],con:['女生每人比 VISCHIO 貴約 NT$840','Google 3.7 分（多為翻新前）'],home:'https://www.washingtonhotel.co.jp/rb/kyoto/',room:'https://www.washingtonhotel.co.jp/rb/kyoto/rooms/',book:'https://washington-net.washingtonhotel.co.jp/asp/489/menu.asp?id=26160919&kid=00052&ty=ser',bkn:'訂房（請自選日期）'},
-{n:'京阪京都站南飯店',tag:['warn','省錢'],walk:'95 m・1 分・平坦',g:'標準三人房 20㎡・單人床×3・¥30,804',t:'標準雙床 20㎡・¥26,100',b:'標準大床 17㎡・¥25,200',cx:'依方案',gp:2240,tp:2825,pro:['三人房最便宜','Google 4.5 分','離八條口最近之一'],con:['20㎡ 放三個 28 吋行李會擠','1/13 12–13 點全館停電'],home:'https://www.hotelkeihan.co.jp/kyoto-e/',room:'https://www.hotelkeihan.co.jp/kyoto-e/guestroom/',book:R('go-keihanhotelgroup','keihan-kyotoekiminami','20270111','20270113',3)},
-{n:'Via Inn Prime 京都站八條口（原案）',tag:['no','三人房售完'],walk:'150 m・2 分・平坦',g:'三人房 32㎡ 已售完 → 雙床＋單人',t:'高級雙床 21㎡・NT$4,840',b:'豪華大床 26㎡・NT$5,060',cx:'1/9 前',gp:3690,tp:2504,pro:['老師＋蓋博雙床便宜','有投幣洗衣'],con:['女生要拆房','女生每人最貴'],home:'https://www.viainn.com/kyoto-h/',room:'https://www.viainn.com/kyoto-h/room/',book:T('reserve.viainn.com','26c27a08-a621-4999-9e35-83369f78ede1',...KY,2)},
-{n:'相鐵 Fresa Inn 京都站八條口（原案）',tag:['no','無三人房'],walk:'300 m・5 分・轉彎多',g:'連通房無空房 → 雙床＋單人',t:'雙床 17㎡・NT$3,390',b:'大床 15㎡・NT$3,263',cx:'1/9 前',gp:2171,tp:1779,pro:['整體最便宜'],con:['房間 15–17㎡ 偏小','女生要拆房','離八條口最遠'],home:'https://sotetsu-hotels.com/fresa-inn/hachijo/',room:'https://sotetsu-hotels.com/fresa-inn/hachijo/rooms/',book:T('booking.sotetsu-hotels.com','c7ed0c01c546c2a0213ec05d40f80842',...KY,2)},
-{n:'三交 Inn 京都八條口 雅（原案）',tag:['no','住不下'],walk:'25 m・1 分・最近',g:'3 人無空房',t:'豪華雙床・NT$6,398',b:'標準房・NT$4,815',cx:'待確認',gp:null,tp:3367,pro:['離八條口最近','有大浴場、投幣洗衣'],con:['女生住不下','坪數官網未寫'],home:'https://www.sanco-inn.co.jp/kyoto/',room:'https://www.sanco-inn.co.jp/kyoto/rooms/',book:T('booking.sanco-inn.co.jp','0191fe6a-9f25-796d-90b5-10600d50baf1',...KY,2)}]},
+{id:'kyoto',name:'京都',date:'1/11–1/13・2 晚',from:'八條口',title:'京都首選 VISCHIO：真正三張單人床、離八條口 2 分',lead:'房價為整間房 2 晚總價。三間都在八条通南側，出八條口過一次紅綠燈斑馬線，路面平坦。',list:[
+{n:'HOTEL VISCHIO KYOTO by GRANVIA',tag:['ok','首選'],walk:'120 m・2 分・平坦',g:'三人房 26.2㎡・三張單人床・¥37,800',g2:'雙床（¥28,800）＋1 人住大床（¥24,300）',t:'Moderate 雙床 21.5㎡・¥28,800',b:'Moderate 大床 21.5㎡・¥28,800',cx:'1/9 前免費（1/10 收 20%）',gp:2814,tp:3192,pro:['三張單人床、26㎡','離八條口 2 分、平坦','有女性專用區'],con:['會員價要另外註冊','比京阪京都站南貴'],home:'https://www.hotelvischio-kyoto.jp/',room:'https://www.hotelvischio-kyoto.jp/rooms/',map:Q('HOTEL VISCHIO KYOTO by GRANVIA'),book:R('go-jrhotel-m','vischio-kyoto','20270111','20270113',3)},
+{n:'R&B 京都站八條口',tag:['ok','次選'],walk:'170 m・2 分・平坦',g:'連通房（雙床 22.5㎡＋單人 11㎡）・120cm×3・¥48,600',g2:'單人房 11㎡×3・每間 ¥16,400',t:'雙床 22.5㎡・¥31,600',b:'雙床 22.5㎡・¥31,600',cx:'訂房時再確認',gp:3570,tp:3486,pro:['女生連通房有 2 套衛浴、床寬 120cm','離八條口 2 分、平坦','有學生方案（約 ¥48,200）'],con:['女生每人比 VISCHIO 貴約 NT$760','Google 3.7 分（多為翻新前）'],home:'https://www.washingtonhotel.co.jp/rb/kyoto/',room:'https://www.washingtonhotel.co.jp/rb/kyoto/rooms/',map:Q('R&B Hotel Kyoto Station Hachijoguchi'),book:'https://washington-net.washingtonhotel.co.jp/asp/489/menu.asp?id=26160919&kid=00052&ty=ser',bkn:'訂房（請自選日期）'},
+{n:'京阪京都站南飯店',tag:['warn','省錢'],walk:'95 m・1 分・平坦',g:'三人房 20㎡・110cm×2＋100cm 加床・¥30,804',g2:'雙床（¥26,100）＋單人房 13㎡（¥20,615）',t:'標準雙床 20㎡・¥26,100',b:'標準大床 17㎡・¥25,200',cx:'1/7 前免費（1/8 起收 30%）',gp:2240,tp:2909,pro:['離八條口 1 分（95 m），最近','三人房最便宜'],con:['第三張是加床','20㎡ 放三個 28 吋行李會擠','1/13 12–13 點全館停電（退房日）'],home:'https://www.hotelkeihan.co.jp/kyoto-e/',room:'https://www.hotelkeihan.co.jp/kyoto-e/guestroom/',map:Q('Hotel Keihan Kyoto Ekiminami'),book:R('go-keihanhotelgroup','keihan-kyotoekiminami','20270111','20270113',3)}]},
 {id:'kobe',name:'神戶',date:'1/13–1/14・1 晚',from:'JR 三宮',title:'神戶首選東急 REI：最近、最便宜，但三人房只剩 1 間',lead:'無住宿稅。從 JR 三宮站出發；1/14 可從三宮搭阪神線直達大阪難波。',list:[
-{n:'三宮東急 REI',tag:['ok','首選'],walk:'190 m・約 3 分・天橋＋電梯',g:'三人房 19㎡・110cm×2＋沙發床・NT$2,799（剩 1 間）',t:'雙床 18.4㎡・NT$2,383',b:'大床 16.7㎡・NT$2,283',cx:'1/11 前',gp:933,tp:1192,pro:['最便宜','走天橋、搭電梯下樓，不用扛樓梯','有女性專用雙床'],con:['三人房只剩 1 間','第三張是沙發床'],home:'https://www.tokyuhotels.co.jp/kobesannomiya-r/',room:'https://www.tokyuhotels.co.jp/kobesannomiya-r/stay/room/index.html',book:T('book.tokyuhotels.co.jp','0198a254-d64b-755b-9978-9b50c8e386df',...KB,3)},
-{n:'Villa Fontaine 神戶三宮（原案）',tag:['ok','備案'],walk:'400 m・6 分・平坦',g:'Superior 雙床＋加床 23㎡・120cm×2＋90cm・NT$3,459',t:'標準雙床 18㎡・NT$2,442',b:'Comfort Queen 18㎡・NT$2,420',cx:'依方案',gp:1153,tp:1221,pro:['23㎡ 比 REI 大','17–20 點免費 Happy Hour','平面道路'],con:['第三張是 90cm 加床','走路 6 分'],home:'https://www.hvf.jp/kobe-sannomiya/',room:'https://www.hvf.jp/kobe-sannomiya/room/',book:T('booking.hvf.jp','bd1df7a3-7e8a-4040-94e6-87bbcc8b9480',...KB,3)},
-{n:'相鐵 Fresa Inn 神戶三宮（原案）',tag:['warn','可住'],walk:'280 m・4 分・平坦',g:'連通房・120cm×3・NT$4,861',t:'雙床 16㎡・NT$2,756',b:'大床 12㎡・NT$2,313',cx:'1/11 前',gp:1620,tp:1378,pro:['三張 120cm 床、兩間打通','平面道路'],con:['女生每人較貴','連通房坪數未寫'],home:'https://sotetsu-hotels.com/fresa-inn/sannomiya/',room:'https://sotetsu-hotels.com/fresa-inn/sannomiya/rooms/',book:T('booking.sotetsu-hotels.com','7bcdf6ad3b55cdf1b0df4759562f68b6',...KB,3)},
-{n:'大和 Roynet 神戶三宮 PREMIER',tag:['warn','路難走'],walk:'550 m・8 分・有樓梯',g:'雙床＋加床 27㎡・NT$4,633（45㎡ 三人房只剩吸菸房）',t:'Moderate 雙床 27㎡・NT$4,059',b:'大床 21㎡・NT$3,265',cx:'依方案',gp:1544,tp:2030,pro:['房間最大'],con:['要走樓梯、最遠','老師＋蓋博最貴'],home:'https://www.daiwaroynet.jp/kobe-chuodori/',room:'https://www.daiwaroynet.jp/kobe-chuodori/room/',book:T('reserve.daiwaroynet.jp','bc3233b8c582cd7e36554c3b44437240',...KB,3)},
-{n:'大和 Roynet 神戶三宮',tag:['no','住不下'],walk:'450 m・7 分・行人天橋',g:'3 人無空房',t:'雙床 27㎡・NT$3,454',b:'大床 18㎡・NT$2,266',cx:'依方案',gp:null,tp:1727,pro:['雙床 27㎡ 很大'],con:['女生住不下','要過行人天橋'],home:'https://www.daiwaroynet.jp/kobesannomiya/',room:'https://www.daiwaroynet.jp/kobesannomiya/room/',book:T('reserve.daiwaroynet.jp','7215ac01b4e9c126605bd7b08f156f00',...KB,2)},
-{n:'Comfort Hotel ERA 神戶三宮（原案）',tag:['no','住不下'],walk:'400 m・6 分・平坦',g:'家庭房 1/13 無 3 人方案',t:'雙床 19–24㎡・¥12,000',b:'大床・¥10,600',cx:'依方案',gp:null,tp:1260,pro:['免費甜點咖啡'],con:['女生住不下'],home:'https://www.choice-hotels.jp/era/kobesannomiya/',room:'https://www.choice-hotels.jp/era/kobesannomiya/rooms/',book:'https://asp.hotel-story.ne.jp/ver3d/planlist.asp?hcod1=CH630&hcod2=001&hidmode=select&mode=seek&hidSELECTARRYMD=2027/01/13&hidSELECTHAKSU=1&room=1&hidSELECTadult=2&hidSORT=1'}]},
-{id:'osaka',name:'大阪',date:'1/14–1/15・1 晚',from:'南海難波',title:'大阪首選 il cuore：南海 2 分、三人房 22㎡、最省',lead:'從南海難波站出發（2 樓中央改札往西出口，搭手扶梯下樓）；隔天搭南海去關西機場。',list:[
-{n:'il cuore 難波',tag:['ok','首選'],walk:'110 m・2 分・平坦',g:'三人房 22㎡・110cm×2＋100cm 加床・¥21,000',t:'經濟雙床 18㎡ ¥12,000／標準雙床 21㎡ ¥16,000',b:'半雙人床 15㎡・¥10,000',cx:'待確認',gp:1512,tp:1302,pro:['三組都最便宜','22㎡ 三人房','離南海 2 分、平坦'],con:['第三張是加床','只有付費洗衣'],home:'https://www.ilcuore-namba.com/',room:'https://www.ilcuore-namba.com/rooms/',book:'https://www.489pro-x.com/ja/s/ilcuore-namba/search/?dt=20270114&nights=1&num=3&r_num=1'},
-{n:'日和飯店 大阪難波站前（原案）',tag:['ok','次選'],walk:'1–3 分・手扶梯下樓即到',g:'家庭三人房 20㎡・100cm×2＋97cm 加床・NT$5,879',t:'標準雙床 20㎡・NT$5,374',b:'大床 16㎡・NT$4,836',cx:'1/12 前',gp:2002,tp:2729,pro:['離南海最近、不用過馬路','Google 4.6 分','晚上免費茶泡飯'],con:['比 il cuore 貴'],home:'https://namba.hiyori-hotel.jp/',room:'https://namba.hiyori-hotel.jp/rooms/',book:T('book.hiyori-hotel.jp','1c78b78643e56289cd0d246c0cf47811',...OS,3)},
-{n:'東橫 INN 大阪難波',tag:['warn','拆單人房'],walk:'550 m・8 分・過千日前通',g:'家庭房無空房 → 單人房×3，每間 ¥8,000',t:'雙床 15㎡・¥19,400',b:'雙人房 17㎡・¥13,600',cx:'依方案',gp:1722,tp:2079,pro:['附免費早餐','女生各住單人房也不貴'],con:['退房 10:00','房間 12–15㎡ 最小','要過大路口'],home:'https://www.toyoko-inn.com/china/search/detail/00351/',room:'https://www.toyoko-inn.com/china/search/detail/00351/',book:'https://www.toyoko-inn.com/china/search/result/room_plan/?hotel=00351&start=2027-01-14&end=2027-01-15&room=1&people=1'},
-{n:'京阪難波 Grande',tag:['warn','最貴'],walk:'550 m・8 分・平坦',g:'三人房 20㎡・110cm×2＋加床・¥32,700',t:'雙床 20㎡・¥28,900',b:'大床 16.9㎡・¥22,950（剩 1 間）',cx:'依方案',gp:2331,tp:3077,pro:['裝潢漂亮'],con:['三組都最貴','大房型已售完','走 8 分'],home:'https://www.hotelkeihan.co.jp/namba/',room:'https://www.hotelkeihan.co.jp/namba/guestroom/',book:R('go-keihanhotelgroup','keihan-namba','20270114','20270115',3)},
-{n:'相鐵 Fresa Inn 大阪難波站前（原案）',tag:['no','住不下'],walk:'170 m・3 分・平坦',g:'3 人無空房',t:'雙床 17㎡・NT$4,058',b:'大床 12㎡・NT$2,943',cx:'依方案',gp:null,tp:2071,pro:['離南海近'],con:['女生住不下'],home:'https://sotetsu-hotels.com/fresa-inn/namba-ekimae/',room:'https://sotetsu-hotels.com/fresa-inn/namba-ekimae/rooms/',book:T('booking.sotetsu-hotels.com','f444bc11c52e146b612260222ece71e7',...OS,2)},
-{n:'Attic0475（民宿）',tag:['no','最後備案'],walk:'350 m・5 分・無電梯',g:'整層 38.7㎡・單人床×4＋沙發床×2',t:'—',b:'—',cx:'—',gp:null,tp:null,pro:['空間最大'],con:['沒電梯，要扛上 3–4 樓','17:00 後入住','官網維護中查不到價格（Google 約 NT$3,200–3,800／間）'],home:'http://www.attic-gh.com/',room:'http://www.attic-gh.com/room-0475-3.html',book:'https://reserve.489ban.net/client/attic-gh/0/plan',bkn:'訂房（請自選日期）'}]}];
+{n:'三宮東急 REI',tag:['ok','首選'],walk:'190 m・約 3 分・天橋＋電梯',g:'三人房 19㎡・110cm×2＋沙發床 97cm・NT$2,809',g2:'單人房 14.9㎡×3・每間 NT$2,052',t:'雙床 18.4㎡・NT$2,383',b:'大床 16.7㎡・NT$2,283',cx:'1/11 前免費',gp:936,tp:1192,pro:['離 JR 三宮約 3 分','最便宜','走天橋、搭電梯下樓，不用扛樓梯'],con:['三人房只剩 1 間','第三張是沙發床'],home:'https://www.tokyuhotels.co.jp/kobesannomiya-r/',room:'https://www.tokyuhotels.co.jp/kobesannomiya-r/stay/room/index.html',map:M('EebiH4ezecAzwEBV6'),book:T('book.tokyuhotels.co.jp','0198a254-d64b-755b-9978-9b50c8e386df',...KB,3)},
+{n:'Comfort Hotel ERA 神戶三宮',tag:['warn','其他選項'],walk:'400 m・6 分・平坦',g:'三人房無空房 → 雙床（¥12,000）＋1 人住大床（¥10,000）',t:'雙床 19–24㎡・¥12,000',b:'大床・¥10,600',cx:'訂房時再確認',gp:1540,tp:1260,pro:['離 JR 三宮 6 分、平坦','免費甜點咖啡'],con:['女生要拆房'],home:'https://www.choice-hotels.jp/era/kobesannomiya/',room:'https://www.choice-hotels.jp/era/kobesannomiya/rooms/',map:M('TvcKQBdUqCZwqHfd6'),book:'https://asp.hotel-story.ne.jp/ver3d/planlist.asp?hcod1=CH630&hcod2=001&hidmode=select&mode=seek&hidSELECTARRYMD=2027/01/13&hidSELECTHAKSU=1&room=1&hidSELECTadult=2&hidSORT=1'},
+{n:'相鐵 Fresa Inn 神戶三宮',tag:['warn','其他選項'],walk:'280 m・4 分・平坦',g:'連通房（單人＋雙床相通）・120cm×3・NT$5,993',g2:'單人房 11㎡×3・每間 NT$2,280',t:'雙床 16㎡・NT$2,756',b:'大床 12㎡・NT$2,313',cx:'1/11 前免費',gp:1998,tp:1378,pro:['離 JR 三宮 4 分、平面道路','女生連通房三張 120cm 床'],con:['女生每人較貴','連通房坪數未寫'],home:'https://sotetsu-hotels.com/fresa-inn/sannomiya/',room:'https://sotetsu-hotels.com/fresa-inn/sannomiya/rooms/',map:M('14braqspYtJfX9676'),book:T('booking.sotetsu-hotels.com','7bcdf6ad3b55cdf1b0df4759562f68b6',...KB,3)}]},
+{id:'osaka',name:'大阪',date:'1/14–1/15・1 晚',from:'南海難波',title:'大阪首選 il cuore：離南海 2 分、三組都最便宜',lead:'從南海難波站出發；隔天搭南海去關西機場。四間都 15:00 入住。',list:[
+{n:'il cuore 難波',tag:['ok','首選'],walk:'110 m・2 分・平坦',g:'三人房 22㎡・110cm×2＋100cm 加床・¥24,000',g2:'單人房 15㎡×3・每間 ¥11,500',t:'雙床房 22㎡・每人 ¥10,000',b:'雙床房 22㎡・每人 ¥10,000',cx:'1/13 前免費',meta:'不含餐・11:00 退房',gp:1722,tp:2142,pro:['離南海難波站近','三組都最便宜'],con:['第三張是加床'],home:'https://www.ilcuore-namba.com/',room:'https://www.ilcuore-namba.com/rooms/',map:M('MQYzrnwW2ByJwhpm6'),book:'https://www.489pro-x.com/ja/s/ilcuore-namba/search/?dt=20270114&nights=1&num=3&r_num=1'},
+{n:'日和飯店 大阪難波站前',tag:['ok','次選'],walk:'1–3 分・手扶梯下樓即到',g:'家庭三人房 20㎡・100cm×2＋97cm 床墊・NT$5,900',g2:'雙床（NT$5,374）＋1 人住大床（NT$4,855）',t:'標準雙床 20㎡・NT$5,393',b:'大床 16㎡・NT$4,853',cx:'1/12 前免費',meta:'不含餐（可自購餐券）・11:00 退房',gp:2009,tp:2739,pro:['離南海難波站最近','Google 4.6 分'],con:['第三張是加床','比 il cuore 貴'],home:'https://namba.hiyori-hotel.jp/',room:'https://namba.hiyori-hotel.jp/rooms/',map:M('qHVvYZjE9rHVoDTa6'),book:T('book.hiyori-hotel.jp','1c78b78643e56289cd0d246c0cf47811',...OS,3)},
+{n:'東橫 INN 大阪難波',tag:['warn','其他選項'],walk:'550 m・8 分・過千日前通（到阪神／近鐵「大阪難波站」只要 1 分）',g:'單人房×3・每間 ¥9,800',g2:'豪華雙床 26㎡（140＋110cm，要有人共睡）・¥26,800',t:'雙床 15㎡・¥19,400',b:'雙人房 17㎡・¥16,800',cx:'1/13 前免費',meta:'含早餐・10:00 退房',gp:2100,tp:2079,pro:['房價含免費早餐','女生各住單人房也不貴'],con:['10:00 就要退房','房間最小'],home:'https://www.toyoko-inn.com/china/search/detail/00351/',room:'https://www.toyoko-inn.com/china/search/detail/00351/',map:M('AiT7NTaoHWST7WHZ7'),book:'https://www.toyoko-inn.com/china/search/result/room_plan/?hotel=00351&start=2027-01-14&end=2027-01-15&room=1&people=1'},
+{n:'相鐵 Fresa Inn 大阪難波站前',tag:['warn','其他選項'],walk:'170 m・3 分・平坦',g:'無三人房 → 雙床（NT$4,326）＋1 人住大床（NT$2,643）',g2:'標準大床 12㎡×3・每間 NT$2,643',t:'雙床 17㎡・NT$4,326',b:'大床 12㎡・NT$2,643',cx:'1/12 前免費',meta:'不含餐・11:00 退房',gp:2365,tp:2205,pro:['離南海難波站近'],con:['女生要拆房'],home:'https://sotetsu-hotels.com/fresa-inn/namba-ekimae/',room:'https://sotetsu-hotels.com/fresa-inn/namba-ekimae/rooms/',map:M('QWWT6yxS1F8mWWTC9'),book:T('booking.sotetsu-hotels.com','f444bc11c52e146b612260222ece71e7',...OS,2)}]}];
 
+const P=(k,b,o)=>[C[0].list[k],C[1].list[b],C[2].list[o]];
 const plans=[
-{n:'A 平衡（推薦）',h:'VISCHIO → 東急 REI → il cuore',g:5175,t:5686,rec:1},
-{n:'B 舒適',h:'R&B 連通房 → Villa Fontaine → 日和',g:6725,t:7436},
-{n:'C 省錢',h:'京阪京都站南 → 東急 REI → il cuore',g:4685,t:5319},
-{n:'D 老師原案',h:'Via Inn（女生拆房）→ Villa Fontaine → 日和',g:6845,t:6454}];
+{n:'A 平衡（推薦）',h:'VISCHIO → 東急 REI → il cuore',hs:P(0,0,0),rec:1},
+{n:'B 最省',h:'京阪京都站南 → 東急 REI → il cuore',hs:P(2,0,0)},
+{n:'C 舒適',h:'R&B 連通房 → Fresa Inn 連通房 → 日和',hs:P(1,2,1)},
+{n:'D 大阪含早餐',h:'VISCHIO → 東急 REI → 東橫 INN',hs:P(0,0,2)}].map(p=>({...p,g:p.hs.reduce((s,x)=>s+x.gp,0),t:p.hs.reduce((s,x)=>s+x.tp,0)}));
 const mx=Math.max(...plans.flatMap(p=>[p.g,p.t]));
-document.getElementById('plans').innerHTML=plans.map(p=>`<div class="plan${p.rec?' rec':''}"><div><h3>${p.n}</h3><div class="h">${p.h}</div></div><div class="bar"><span>女生每人</span><i style="width:${p.g/mx*100}%"></i><span>${nt(p.g)}</span></div><div class="bar t"><span>老師／蓋博</span><i style="width:${p.t/mx*100}%"></i><span>${nt(p.t)}</span></div></div>`).join('');
+document.getElementById('plans').innerHTML=plans.map(p=>`<div class="plan${p.rec?' rec':''}"><div><h3>${p.n}</h3><div class="h">${p.h}</div></div><div class="bar"><span>女生每人</span><i style="width:${p.g/mx*100}%"></i><span>${nt(p.g)}</span></div><div class="bar t"><span>老師／育汶</span><i style="width:${p.t/mx*100}%"></i><span>${nt(p.t)}</span></div></div>`).join('');
+document.getElementById('planHead').textContent=`推薦 A：女生每人約 ${nt(plans[0].g)}，老師／育汶約 ${nt(plans[0].t)}`;
 
-const picks=[['VISCHIO','三張單人床 26㎡・八條口 2 分','備案：R&B 連通房'],['東急 REI','三宮 2 分有電梯・剩 1 間','備案：Villa Fontaine'],['il cuore','南海 2 分・三人房 22㎡','備案：日和']];
+const picks=[['VISCHIO','三張單人床 26㎡・八條口 2 分','備案：R&B 連通房'],['東急 REI','三宮 3 分有電梯・最便宜','備案：Fresa Inn 連通房'],['il cuore','南海 2 分・三組都最便宜','備案：日和']];
 document.getElementById('route').innerHTML=C.map((c,i)=>`<a class="stop" href="#${c.id}" data-go="${c.id}"><div class="n">${c.date}</div><h3>${c.name}</h3><div class="pick">${picks[i][0]}</div><div class="why">${picks[i][1]}</div><div class="alt">${picks[i][2]}</div></a>`).join('');
 
-const card=(h,c)=>`<article class="card"><div><span class="tag ${h.tag[0]}">${h.tag[1]}</span></div><h3>${h.n}</h3><dl><dt>到${c.from}</dt><dd>${h.walk}</dd><dt>女生</dt><dd>${h.g}</dd><dt>老師＋蓋博</dt><dd>${h.t}</dd><dt>主任＋師丈</dt><dd>${h.b}</dd><dt>免費取消</dt><dd>${h.cx}</dd></dl><div class="pp"><span>女生每人 <b>${nt(h.gp)}</b></span><span>老師／蓋博每人 <b>${nt(h.tp)}</b></span></div><div class="pc"><div class="p"><b>優點</b><ul>${h.pro.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="c"><b>缺點</b><ul>${h.con.map(x=>`<li>${x}</li>`).join('')}</ul></div></div><div class="links"><a class="bk" href="${h.book}">${h.bkn||'訂房（已帶入日期）'}</a><a href="${h.room}">房間照片</a><a href="${h.home}">官網</a></div></article>`;
+const card=(h,c)=>`<article class="card"><div><span class="tag ${h.tag[0]}">${h.tag[1]}</span></div><h3>${h.n}</h3><dl><dt>到${c.from}</dt><dd>${h.walk}</dd><dt>女生</dt><dd>${h.g}</dd>${h.g2?`<dt>女生（其他）</dt><dd>${h.g2}</dd>`:''}<dt>老師＋育汶</dt><dd>${h.t}</dd><dt>主任＋師丈</dt><dd>${h.b}</dd><dt>免費取消</dt><dd>${h.cx}</dd>${h.meta?`<dt>餐／退房</dt><dd>${h.meta}</dd>`:''}</dl><div class="pp"><span>女生每人 <b>${nt(h.gp)}</b></span><span>老師／育汶每人 <b>${nt(h.tp)}</b></span></div><div class="pc"><div class="p"><b>優點</b><ul>${h.pro.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="c"><b>缺點</b><ul>${h.con.map(x=>`<li>${x}</li>`).join('')}</ul></div></div><div class="links"><a class="bk" href="${h.book}">${h.bkn||'訂房（已帶入日期）'}</a><a href="${h.home}">官網</a><a href="${h.map}">Google Map</a><a href="${h.room}">房間照片</a></div></article>`;
 document.getElementById('citySlides').innerHTML=C.map(c=>{
- const rows=c.list.map(h=>`<tr><td data-l="飯店"><b>${h.n.replace(/（.*?）/,'')}</b></td><td data-l="狀態"><span class="tag ${h.tag[0]}">${h.tag[1]}</span></td><td data-l="到${c.from}">${h.walk}</td><td data-l="女生房型">${h.g}</td><td data-l="女生每人" class="num">${nt(h.gp)}</td><td data-l="老師／蓋博每人" class="num">${nt(h.tp)}</td></tr>`).join('');
- const ov=`<section class="slide" id="${c.id}" data-t="${c.name} 總覽"><div class="kick">${c.name}・${c.date}</div><h2>${c.title}</h2><p class="lead">${c.lead}</p><div class="scroll"><table class="stack"><thead><tr><th>飯店</th><th>狀態</th><th>到${c.from}步行</th><th>女生房型</th><th class="num">女生每人</th><th class="num">老師／蓋博每人</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
- const pages=[c.list.slice(0,3),c.list.slice(3)].map((l,k)=>`<section class="slide" data-t="${c.name} 飯店 ${k?'4–6':'1–3'}"><div class="kick">${c.name}・${k?'其他選項':'推薦與備案'}</div><h2>${k?'其他選項：女生住不下或較不推薦':c.name+'：推薦與備案'}</h2><div class="cards">${l.map(h=>card(h,c)).join('')}</div></section>`).join('');
+ const rows=c.list.map(h=>`<tr><td data-l="飯店"><b>${h.n}</b></td><td data-l="狀態"><span class="tag ${h.tag[0]}">${h.tag[1]}</span></td><td data-l="到${c.from}">${h.walk}</td><td data-l="女生房型">${h.g}</td><td data-l="女生每人" class="num">${nt(h.gp)}</td><td data-l="老師／育汶每人" class="num">${nt(h.tp)}</td></tr>`).join('');
+ const ov=`<section class="slide" id="${c.id}" data-t="${c.name} 總覽"><div class="kick">${c.name}・${c.date}</div><h2>${c.title}</h2><p class="lead">${c.lead}</p><div class="scroll"><table class="stack"><thead><tr><th>飯店</th><th>狀態</th><th>到${c.from}步行</th><th>女生房型</th><th class="num">女生每人</th><th class="num">老師／育汶每人</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+ const groups=c.list.length>3?[c.list.slice(0,2),c.list.slice(2)]:[c.list];
+ const pages=groups.map((l,k)=>`<section class="slide" data-t="${c.name} 飯店${groups.length>1?' '+(k+1):''}"><div class="kick">${c.name}・${c.date}</div><h2>${c.name}：各飯店房型與優缺點${groups.length>1?`（${k+1}/${groups.length}）`:''}</h2><div class="cards" style="--n:${l.length}">${l.map(h=>card(h,c)).join('')}</div></section>`).join('');
  return ov+pages;
 }).join('');
 
